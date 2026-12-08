@@ -23,26 +23,11 @@ export function FlowNodeCard({ data, selected }: NodeProps) {
   const targetPos = direction === "LR" ? Position.Left : Position.Top;
   const sourcePos = direction === "LR" ? Position.Right : Position.Bottom;
 
-  const breakpointToggle = onToggleBreakpoint ? (
-    <label
-      className="bfu-bp-toggle"
-      title="Toggle Breakpoint"
-      onClick={(e) => e.stopPropagation()}
-    >
-      <input
-        type="checkbox"
-        checked={hasBreakpoint}
-        onChange={(e) => onToggleBreakpoint(node.id, e.target.checked)}
-      />
-      <span className="bfu-bp-dot" />
-    </label>
-  ) : null;
-
   if (renderNode) {
     return (
       <div className="bfu-custom-node-wrapper">
         {!isEntry && <Handle type="target" position={targetPos} className="bfu-handle" />}
-        {breakpointToggle}
+        {hasBreakpoint && <span className="bfu-bp-indicator" title="Breakpoint active" />}
         {renderNode({ node, trace, isEntry, selected: Boolean(selected) })}
         <Handle type="source" position={sourcePos} className="bfu-handle" />
       </div>
@@ -59,7 +44,7 @@ export function FlowNodeCard({ data, selected }: NodeProps) {
       {!isEntry && <Handle type="target" position={targetPos} className="bfu-handle" />}
 
       <div className="bfu-node-header">
-        {breakpointToggle}
+        {hasBreakpoint && <span className="bfu-bp-indicator" title="Breakpoint active" />}
         <span className="bfu-node-type">{node.type}</span>
         {isEntry && <span className="bfu-badge bfu-badge--entry">ENTRY</span>}
         {status !== "idle" && (

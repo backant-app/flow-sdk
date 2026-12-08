@@ -10,6 +10,8 @@ interface InspectorOverlayProps {
   node: FlowNodeDSL | null;
   trace?: FlowNodeTraceEntry;
   paramSchema?: FlowParamField[];
+  hasBreakpoint?: boolean;
+  onToggleBreakpoint?: (nodeId: string, enabled: boolean) => void;
   onClose: () => void;
   onRunNode?: (
     nodeId: string,
@@ -23,6 +25,8 @@ export function InspectorOverlay({
   node,
   trace,
   paramSchema,
+  hasBreakpoint = false,
+  onToggleBreakpoint,
   onClose,
   onRunNode,
   onTestResult,
@@ -110,9 +114,22 @@ export function InspectorOverlay({
             <p className="bfu-inspector-desc">{node.description}</p>
           )}
         </div>
-        <button type="button" onClick={onClose} className="bfu-close-btn" aria-label="Close overlay">
-          ×
-        </button>
+        <div className="bfu-inspector-actions">
+          {onToggleBreakpoint && (
+            <button
+              type="button"
+              onClick={() => onToggleBreakpoint(node.id, !hasBreakpoint)}
+              className={`bfu-bp-btn ${hasBreakpoint ? "bfu-bp-btn--active" : ""}`}
+              title="Pause execution before this node"
+            >
+              <span className="bfu-bp-dot" />
+              Breakpoint
+            </button>
+          )}
+          <button type="button" onClick={onClose} className="bfu-close-btn" aria-label="Close overlay">
+            ×
+          </button>
+        </div>
       </div>
 
       <div className="bfu-inspector-body">
@@ -183,14 +200,16 @@ export function InspectorOverlay({
 
         {onRunNode && (
           <section className="bfu-section">
-            <div className="bfu-section-title">Test Input</div>
-            <textarea
-              className="bfu-textarea"
-              value={testInputRaw}
-              onChange={(e) => setTestInputRaw(e.target.value)}
-              rows={3}
-              spellCheck={false}
-            />
+            <details className="bfu-details">
+              <summary className="bfu-details-summary">Test Input (JSON)</summary>
+              <textarea
+                className="bfu-textarea"
+                value={testInputRaw}
+                onChange={(e) => setTestInputRaw(e.target.value)}
+                rows={3}
+                spellCheck={false}
+              />
+            </details>
             {inputError && <div className="bfu-error">{inputError}</div>}
             <button
               type="button"

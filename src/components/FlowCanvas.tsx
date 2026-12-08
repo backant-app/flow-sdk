@@ -92,6 +92,8 @@ export function BackantFlowViewer({
           node={selectedNode}
           trace={selectedTrace}
           paramSchema={selectedNodeId ? nodeParamSchemas?.[selectedNodeId] : undefined}
+          hasBreakpoint={selectedNodeId ? breakpoints.includes(selectedNodeId) : false}
+          onToggleBreakpoint={onToggleBreakpoint}
           onClose={() => setSelectedNodeId(null)}
           onRunNode={onRunNode}
           onTestResult={handleTestResult}

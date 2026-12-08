@@ -348,11 +348,50 @@
   color: var(--bfu-muted);
 }
 
-/* Breakpoint toggle */
-.bfu-bp-toggle {
+/* Breakpoint indicator & Inspector button */
+.bfu-bp-indicator {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #ef4444;
+  border: 2px solid var(--bfu-bg);
+  z-index: 5;
+}
+
+.bfu-inspector-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bfu-bp-btn {
   display: inline-flex;
   align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--bfu-border);
+  background: transparent;
+  color: var(--bfu-muted);
+  font-size: 11px;
+  font-weight: 600;
   cursor: pointer;
+}
+
+.bfu-bp-btn--active {
+  border-color: rgba(239, 68, 68, 0.5);
+  background: rgba(239, 68, 68, 0.14);
+  color: #f87171;
+}
+
+.bfu-bp-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: currentColor;
 }
 
 /* Bottom Execution Panel */
